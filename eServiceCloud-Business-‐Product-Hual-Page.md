@@ -55,6 +55,43 @@ sequenceDiagram
 
 ```
 
+```mermaid
+
+sequenceDiagram
+    actor User as Logistics Dispatcher
+    participant ProductHaulPage as Product Haul Page
+    participant Filters as Filters
+    participant HaulGrid as Haul Data Grid
+    participant LoadSheet as Load Sheet Viewer
+    participant PrintPreview as Print Preview
+    
+    User->>ProductHaulPage: 1. Access Product Haul Page
+    ProductHaulPage->>Filters: 2. Initialize District and Filter Options
+    ProductHaulPage->>HaulGrid: 3. Load Haul Data
+    
+    opt Apply Filters
+        User->>Filters: 4. Set Filters (e.g., Districts, Clients, Status)
+        Filters->>HaulGrid: 5. Refresh Haul Data
+    end
+    
+    opt Sort Data
+        User->>HaulGrid: 6. Click Column Header for Sorting
+        HaulGrid->>HaulGrid: 7. Sort Haul Data by Column
+    end
+    
+    opt View Load Sheet
+        User->>HaulGrid: 8. Click on Haul Entry
+        HaulGrid->>LoadSheet: 9. Show Load Sheet Viewer
+    end
+    
+    opt Print Load Sheet
+        User->>LoadSheet: 10. Click Print Button
+        LoadSheet->>PrintPreview: 11. Display Print Preview for PDF
+    end
+ 
+
+```
+
 # Scenarois
 ## Scenario: ProductHaulGrid Initialization  #71 & #72
 * Description: When both the District Filters and ProductHaul Filters are empty, the ProductHaulGrid should be filled with initial ProductHaul data.
